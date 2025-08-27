@@ -21,17 +21,22 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".CreateWorkoutActivity" />
-        <!-- Add these new activities for the workout and history features -->
+        <activity
+            android:name=".CreateWorkoutActivity"
+            android:windowSoftInputMode="adjustPan" />
+
         <activity
             android:name=".WorkoutSessionActivity"
-            android:theme="@style/Theme.Training" />
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name=".RandomWorkoutActivity"
+            android:windowSoftInputMode="adjustPan" />
+
         <activity android:name=".HistoryActivity" />
         <activity android:name=".SessionDetailActivity" />
-        <activity android:name=".RandomWorkoutActivity" />
         <activity android:name=".ExerciseSelectionActivity" />
-        <activity android:name=".ProgressDetailActivity" />
         <activity android:name=".ProgressChartActivity" />
-    </application>
 
+    </application>
 </manifest>
