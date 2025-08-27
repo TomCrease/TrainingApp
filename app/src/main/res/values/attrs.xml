@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="mainButtonStyle" format="reference" />
+    <attr name="workoutButtonStyle" format="reference" />
+    <attr name="setInputStyle" format="reference" />
+    <attr name="randomExerciseNameStyle" format="reference" />
+</resources>

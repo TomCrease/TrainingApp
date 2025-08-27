@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Lift Recorder</string>
+
+    <string name="load_workout">Load Workout</string>
+    <string name="create_new_workout">Create New Workout</string>
+    <string name="start_random_workout">Start Random Workout</string>
+    <string name="add_edit_exercises">Manage Exercises</string>
+    <string name="view_full_history">View History</string>
+
+    <string name="create_workout_title">Create Workout</string>
+    <string name="workout_name_hint">Workout Name (e.g., Push Day)</string>
+    <string name="add_exercise">Add Exercise</string>
+    <string name="save_workout">Save Workout</string>
+    <string name="exercise_name_hint">Exercise Name</string>
+    <string name="sets_hint">Sets</string>
+    <string name="reps_hint">Reps</string>
+    <string name="delete_exercise_description">Delete this exercise</string>
+
+    <string name="random_workout_title">Random Workout</string>
+    <string name="generate_new_workout">Generate New</string>
+
+    <string name="save_button_text">Save Session</string>
+    <string name="history_button_text">History</string>
+    <string name="weight_hint">Weight</string>
+
+    <string name="history_title">Workout History</string>
+    <string name="search_history_hint">Search by workout or exercise…</string>
+    <string name="delete_session_description">Delete this workout session</string>
+    <string name="delete_workout_description">Delete this workout plan</string>
+</resources>

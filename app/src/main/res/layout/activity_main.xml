@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="64dp"
+        android:text="@string/app_name"
+        android:textAppearance="?attr/textAppearanceHeadlineLarge"
+        android:textColor="?attr/colorOnSurface"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonLoad"
+            style="@style/Widget.App.Button.Main"
+            android:text="@string/load_workout" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCreate"
+            style="@style/Widget.App.Button.Main"
+            android:text="@string/create_new_workout" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonStartRandom"
+            style="@style/Widget.App.Button.Main"
+            android:text="@string/start_random_workout" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonManageExercises"
+            style="@style/Widget.App.Button.Main"
+            android:text="@string/add_edit_exercises" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonHistory"
+            style="@style/Widget.App.Button.Main"
+            android:text="@string/view_full_history" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonProgress"
+            style="@style/Widget.App.Button.Main"
+            android:text="View Progress" />
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
