@@ -27,7 +27,8 @@ class RandomWorkoutActivity : AppCompatActivity() {
     private lateinit var randomExerciseAdapter: RandomExerciseAdapter
     private val exerciseList = mutableListOf<RandomExerciseEntry>()
     private lateinit var notesEditText: TextInputEditText
-
+    private val WORKOUT_HISTORY_KEY = "workout_history"
+    private val WORKOUT_PREFS = "WorkoutPrefs"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_random_workout)
@@ -99,6 +100,10 @@ class RandomWorkoutActivity : AppCompatActivity() {
 
         val workoutNotes = notesEditText.text.toString().trim()
 
+        // --- NEW: Check for PBs before saving ---
+        val history = loadWorkoutHistory()
+        val newPBs = checkForPBs(loggedExercises, history)
+
         val newSession = WorkoutSession(
             workoutDayName = "Random Day",
             timestamp = System.currentTimeMillis(),
@@ -106,19 +111,77 @@ class RandomWorkoutActivity : AppCompatActivity() {
             notes = workoutNotes
         )
 
-        val sharedPreferences = getSharedPreferences("WorkoutPrefs", Context.MODE_PRIVATE)
-        val editor = sharedPreferences.edit()
-        val gson = Gson()
-        val historyJson = sharedPreferences.getString("workout_history", "[]")
-        val historyType = object : TypeToken<MutableList<WorkoutSession>>() {}.type
-        val history: MutableList<WorkoutSession> = gson.fromJson(historyJson, historyType)
+        // Add new session to history and save
         history.add(newSession)
-        val updatedHistoryJson = gson.toJson(history)
-        editor.putString("workout_history", updatedHistoryJson)
-        editor.apply()
+        saveWorkoutHistory(history)
 
         Toast.makeText(this, "Random Workout Saved!", Toast.LENGTH_SHORT).show()
-        finish()
+
+        // --- NEW: Show PB dialog if any were found ---
+        if (newPBs.isNotEmpty()) {
+            showPBDialog(newPBs)
+        } else {
+            finish()
+        }
+    }
+
+    // --- NEW HELPER FUNCTIONS FOR PB CHECKING ---
+    private fun checkForPBs(newExercises: List<ExerciseLog>, history: List<WorkoutSession>): List<String> {
+        val pbMessages = mutableListOf<String>()
+        newExercises.forEach { newExercise ->
+            newExercise.sets.forEach { newSet ->
+                if (newSet.reps > 0 && newSet.weight > 0) {
+                    val oldMaxWeight = findMaxWeightForReps(newExercise.exerciseName, newSet.reps, history)
+                    if (newSet.weight > oldMaxWeight) {
+                        pbMessages.add("${newExercise.exerciseName} for ${newSet.reps} reps at ${newSet.weight}kg!")
+                    }
+                }
+            }
+        }
+        return pbMessages
+    }
+
+    private fun findMaxWeightForReps(exerciseName: String, repCount: Int, history: List<WorkoutSession>): Double {
+        var maxWeight = 0.0
+        history.forEach { session ->
+            session.exercises.find { it.exerciseName.equals(exerciseName, ignoreCase = true) }?.let { exerciseLog ->
+                exerciseLog.sets.forEach { set ->
+                    if (set.reps == repCount && set.weight > maxWeight) {
+                        maxWeight = set.weight
+                    }
+                }
+            }
+        }
+        return maxWeight
+    }
+
+    private fun showPBDialog(pbs: List<String>) {
+        val message = "Congratulations on your new personal best(s):\n\n" + pbs.joinToString("\n")
+        AlertDialog.Builder(this)
+            .setTitle("New Personal Best!")
+            .setMessage(message)
+            .setPositiveButton("Awesome!") { _, _ ->
+                finish()
+            }
+            .setCancelable(false)
+            .show()
+    }
+
+    private fun saveWorkoutHistory(sessions: List<WorkoutSession>) {
+        val sharedPreferences = getSharedPreferences(WORKOUT_PREFS, Context.MODE_PRIVATE)
+        val editor = sharedPreferences.edit()
+        val gson = Gson()
+        val updatedHistoryJson = gson.toJson(sessions)
+        editor.putString(WORKOUT_HISTORY_KEY, updatedHistoryJson)
+        editor.apply()
+    }
+
+    private fun loadWorkoutHistory(): MutableList<WorkoutSession> {
+        val sharedPreferences = getSharedPreferences(WORKOUT_PREFS, Context.MODE_PRIVATE)
+        val gson = Gson()
+        val historyJson = sharedPreferences.getString(WORKOUT_HISTORY_KEY, "[]")
+        val historyType = object : TypeToken<MutableList<WorkoutSession>>() {}.type
+        return gson.fromJson(historyJson, historyType)
     }
 }
 

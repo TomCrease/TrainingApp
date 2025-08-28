@@ -38,5 +38,7 @@
         <activity android:name=".ExerciseSelectionActivity" />
         <activity android:name=".ProgressChartActivity" />
 
+        <activity android:name=".ProgressDetailActivity" />
+
     </application>
 </manifest>
